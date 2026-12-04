@@ -18,3 +18,6 @@ def analyze(forecast: ForecastRequest):
         return analyze_territorial_impact(forecast, CATALOG)
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+from .atlas_router import router as atlas_router
+app.include_router(atlas_router)
