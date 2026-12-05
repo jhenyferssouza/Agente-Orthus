@@ -1,3 +1,8 @@
+
+## Agente de Impacto Territorial - Documentacao Consolidada
+
+[Guia completo do Agente de Impacto Territorial](docs/AGENTE_IMPACTO_TERRITORIAL_CONSOLIDADO.md)
+
 # Xô El Niño — Agente de Impacto Territorial (#6)
 
 **Atlas Territorial V1 | Entrega parcial para integração acadêmica.** Branch `feature/issue-6-impacto-territorial-v1`. Não é um sistema operacional de alerta, previsão de inundação ou evacuação.
