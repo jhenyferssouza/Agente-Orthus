@@ -156,3 +156,23 @@ $Analise.streets | Where-Object { $_.osm_id -eq "78698973" } | Select-Object nom
 ```
 
 Esperado: `© OpenStreetMap contributors ...` e `Rua João Quaiati` (se a fonte original estiver íntegra). O JSON exportado anteriormente apresentava mojibake, possivelmente na decodificação HTTP pelo PowerShell. Se a nova exportação continuar com caracteres corrompidos, verificar o arquivo GeoJSON de origem antes de fazer qualquer substituição global.
+
+## Entregável acadêmico e materiais de apoio
+
+- [Documento do Agente de Impacto Territorial (Google Docs)](https://docs.google.com/document/d/1WnvJltaQrh1BED5NFsgpeIZVtWbuGy2DRnOhD5ILcLc/edit) — seção independente, preparada para incorporação ao entregável da equipe. O acesso depende das permissões no Google Drive.
+- [Proposta de frontend](frontend_referencia.png) — mockup estático, mapa do Atlas completo.
+- [Vídeo: construção do Atlas Territorial no QGIS (MP4)](xo_el_nino_atlas_territorial_video.mp4) — apresentação narrada com capturas reais das etapas; não é gravação de uma sessão ao vivo.
+- [Roteiro do vídeo](ROTEIRO_VIDEO.md)
+
+## Adaptações propostas para aceite acadêmico da Issue #6
+
+A implementação pode ser integrada imediatamente, sem que isso represente aceite integral da issue. Solicitar aos mentores validação explícita dos seguintes pontos:
+
+1. Associação lógica do station_id simulado WOKWI-RIO-01 ao território real de Campinas; sem estação física, coordenadas ou referência vertical da medição.
+2. Seleção por limiares demonstrativos não calibrados (150/220/300 cm), em substituição às cotas históricas de inundação calibradas; probabilidade de transbordamento informativa, não usada como gatilho.
+3. Priorização pelo tempo de cruzamento do limiar, não pelo tempo físico de chegada da água. Não há modelagem da propagação da cheia a montante/jusante.
+4. UTBs e localidades CNEFE como referências territoriais, não limites oficiais individuais de bairros. Interseção 2D de vias não comprova inundação ou bloqueio.
+5. Registros de ensino candidatos, com conferência nominal INEP; UBS cadastradas no CNES, sem confirmação de atividade atual ou segurança de acesso.
+6. Estimativas agregadas e parciais de crianças e idosos em vez de cadastro voluntário de pessoas vulneráveis.
+
+Manter a Issue #6 aberta até decisão sobre o escopo adaptado ou atendimento dos requisitos originais. Homologação ponta a ponta ainda pendente. Não usar resultados para alertas externos, evacuação real ou certificação de rotas/abrigos.
