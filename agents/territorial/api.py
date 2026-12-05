@@ -21,3 +21,6 @@ def analyze(forecast: ForecastRequest):
 
 from .atlas_router import router as atlas_router
 app.include_router(atlas_router)
+
+from .atlas_v2_router import router as atlas_v2_router
+app.include_router(atlas_v2_router)
