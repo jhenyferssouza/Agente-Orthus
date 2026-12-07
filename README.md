@@ -1,3 +1,28 @@
+<!-- ISSUE8-README-BEGIN -->
+# Xô El Niño — Proposta de integração do Agente de Locais Seguros (#8)
+
+**Entrega acadêmica.** A proposta reaproveita o Atlas e as informações do Agente de Impacto Territorial (#6), evitando duplicação da infraestrutura geográfica. Integração #6 → #8 homologada; integração com Monitoramento, Previsão, Orquestrador e frontend proposta para revisão da equipe.
+
+- [README completo do Agente de Locais Seguros: implementação, integração, 14 endpoints, glossário e execução](docs/safe_places/README.md)
+- [Documentação consolidada](docs/AGENTE_LOCAIS_SEGUROS_CONSOLIDADO.md)
+- [Especificação OpenAPI](docs/safe_places_openapi_0_3_0.json)
+- [Vídeo explicativo — primeira versão com voz sintetizada e áudio tratado](https://drive.google.com/file/d/1C-REZJeflAS-xxEO1JmNTFqoqKJSho1_/view?usp=drivesdk)
+- [Proposta de frontend](docs/safe_places/frontend_locais_seguros.png)
+
+## Como funciona
+O #6 recebe a previsão demonstrativa e seleciona áreas do Atlas. O #8 recebe o relatório original, a origem e o perfil familiar; aplica restrições a uma rede de vias, busca caminhos com Dijkstra e classifica alternativas por distância, vagas simuladas e aproximação geométrica. Um **nó** é um ponto de conexão viária; uma **aresta** é uma ligação direcionada entre nós. O grafo tem 111.616 nós e 247.880 arestas; 20 candidatos geográficos, 57 hipóteses de conexão, 92 testes aprovados e 14 operações HTTP. O serviço também oferece orientações e fila de auxílio local em SQLite.
+
+## Integração sugerida
+Monitoramento → Previsão → Impacto Territorial → Locais Seguros → Orquestrador / frontend (fluxo lógico; o Orquestrador pode coordenar as chamadas). O #6 disponibiliza `POST /territorial/v2/analyze` na porta 8006. Encaminhar o relatório completo, perfil e origem ao #8 na porta 8008, `POST /safe-places/recommend`. A rota `/context` não calcula caminhos. O backend intermediário deve manter `X-Simulation-Token` fora do navegador; o frontend usa GeoJSON e respostas da API, não o grafo ou PBF. O README completo contém o contrato, exemplos, todos os endpoints e os detalhes dos demais agentes.
+
+![Proposta de frontend acadêmico baseada no evento homologado](docs/safe_places/frontend_locais_seguros.png)
+
+**Limitações:** equipamentos não são abrigos oficiais; caminhos terminam em nós de aproximação, não entradas confirmadas. Capacidade, ocupação, prioridade e disponibilidade são simuladas; cotas hidráulicas e acessibilidade real não confirmadas. Não há alerta, reserva nem despacho real. As adaptações e a integração completa precisam de aceite da equipe/mentores. A branch #8 deriva da #6; preservar a ordem de integração antes do merge na main.
+
+A seção histórica do Impacto Territorial abaixo foi preservada. Para sua implementação consolidada, utilizar [o guia atual do #6](docs/AGENTE_IMPACTO_TERRITORIAL_CONSOLIDADO.md); descrições de entregas anteriores não substituem o contrato atual.
+
+<!-- ISSUE8-README-END -->
+
 
 ## Agente de Impacto Territorial - Documentacao Consolidada
 
