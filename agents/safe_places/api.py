@@ -2,8 +2,11 @@ from fastapi import FastAPI, HTTPException
 from shapely.geometry import shape, Point
 from . import catalog as c
 from .models import ContextRequest
+from .recommendation import router as recommendation_router, LIMITS as ROUTING_LIMITS
 
-app = FastAPI(title="Agente de Locais Seguros — protótipo acadêmico", version="0.1.0")
+app = FastAPI(title="Agente de Locais Seguros — protótipo acadêmico", version="0.2.0")
+app.include_router(recommendation_router)
+
 def data():
     try:
         cfg, areas = c.load_atlas()
@@ -27,15 +30,15 @@ def summary():
             "candidate_count": len(fc["features"]) if fc else None,
             "catalog_status": "available" if fc and fc["features"] else "not_ready",
             "altitude_filter_status": "absolute_water_elevation_unavailable",
-            "routing_status": "not_implemented", "help_queue_status": "not_implemented",
-            "limitations": c.LIMITS, "attribution": c.ATTRIBUTION, **c.FLAGS}
+            "routing_status": "experimental_endpoint_available_check_routing_status", "help_queue_status": "not_implemented",
+            "limitations": ROUTING_LIMITS, "attribution": c.ATTRIBUTION, **c.FLAGS}
 
 @app.get("/safe-places/shelters")
 def shelters():
     _, _, fc = data()
     if not fc:
         raise HTTPException(503, "Coleta de locais candidatos ainda não realizada")
-    return {**fc, **c.FLAGS, "limitations": c.LIMITS}
+    return {**fc, **c.FLAGS, "limitations": ROUTING_LIMITS}
 
 @app.get("/safe-places/shelters/{candidate_id}")
 def shelter(candidate_id: str):
@@ -44,7 +47,7 @@ def shelter(candidate_id: str):
         raise HTTPException(503, "Catálogo indisponível")
     for f in fc["features"]:
         if f["properties"]["candidate_id"] == candidate_id:
-            return {"candidate": f, **c.FLAGS, "limitations": c.LIMITS}
+            return {"candidate": f, **c.FLAGS, "limitations": ROUTING_LIMITS}
     raise HTTPException(404, "Local candidato não encontrado")
 
 @app.post("/safe-places/context")
@@ -72,5 +75,5 @@ def context(req: ContextRequest):
             "catalog_ready": bool(fc and fc["features"]), "origin": req.origin,
             "profile": req.profile,
             "origin_intersects_selected_areas": (bool(not extent.is_empty and extent.intersects(origin)) if origin is not None else None),
-            "candidates": candidates, "recommendation_status": "routing_not_implemented",
-            "principal": None, "alternative": None, "limitations": c.LIMITS, **c.FLAGS}
+            "candidates": candidates, "recommendation_status": "context_only_use_recommend",
+            "principal": None, "alternative": None, "limitations": ROUTING_LIMITS, **c.FLAGS}
