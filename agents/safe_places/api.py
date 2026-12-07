@@ -4,8 +4,11 @@ from . import catalog as c
 from .models import ContextRequest
 from .recommendation import router as recommendation_router, LIMITS as ROUTING_LIMITS
 
-app = FastAPI(title="Agente de Locais Seguros — protótipo acadêmico", version="0.2.0")
+from .helpdesk import router as helpdesk_router
+
+app = FastAPI(title="Agente de Locais Seguros — protótipo acadêmico", version="0.3.0")
 app.include_router(recommendation_router)
+app.include_router(helpdesk_router)
 
 def data():
     try:
@@ -30,7 +33,7 @@ def summary():
             "candidate_count": len(fc["features"]) if fc else None,
             "catalog_status": "available" if fc and fc["features"] else "not_ready",
             "altitude_filter_status": "absolute_water_elevation_unavailable",
-            "routing_status": "experimental_endpoint_available_check_routing_status", "help_queue_status": "not_implemented",
+            "routing_status": "experimental_endpoint_available_check_routing_status", "help_queue_status": "experimental_endpoint_available_requires_local_token",
             "limitations": ROUTING_LIMITS, "attribution": c.ATTRIBUTION, **c.FLAGS}
 
 @app.get("/safe-places/shelters")

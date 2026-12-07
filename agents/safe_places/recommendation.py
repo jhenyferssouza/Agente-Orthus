@@ -16,7 +16,7 @@ LIMITS=c.LIMITS[:-1]+[
  "Cota absoluta, acessibilidade real, interdições e chegada da água indisponíveis.",
  "Vagas exclusivamente simuladas; sem reserva, despacho ou alerta real.",
  "Tempo teórico a 4 km/h, somente no grafo; não utilizar para evacuação real.",
- "Fila de ajuda ainda não implementada."]
+ "Fila de ajuda demonstrativa disponível quando configurada; sem despacho real."]
 FLAGS={**c.FLAGS,"routing_ready":False,"vehicle_routing_enabled":False,
        "accessibility_confirmed":False,"operational_data_source":"synthetic_fixture_not_observed",
        "altitude_filter_status":"absolute_water_elevation_unavailable"}
@@ -234,6 +234,14 @@ def recommend(req:RecommendRequest):
     if (r.station_id!=cfg["station_id"] or any(r.scenario.get(k)!=cfg[k] for k in
         ("station_id","scenario_id","atlas_sha256","environment")) or not set(r.selected_area_ids)<=set(areas)):
         raise HTTPException(422,"Evento territorial incompatível")
-    try: return evaluate(req,bundle())
+    try:
+        from .helpdesk import effective_simulation, digest
+        g,candidates,sim,options,full,areas=bundle()
+        effective=effective_simulation(sim)
+        result=evaluate(req,(g,candidates,effective,options,full,areas))
+        result["effective_operational_snapshot_sha256"]=digest(effective)
+        if os.environ.get("SAFE_PLACES_HELP_DB"):
+            result["operational_data_source"]="synthetic_fixture_with_local_overrides"
+        return result
     except (ValueError,KeyError,TypeError,nx.NetworkXException) as e:
         raise HTTPException(503,"Falha de integridade no cálculo demonstrativo") from e
