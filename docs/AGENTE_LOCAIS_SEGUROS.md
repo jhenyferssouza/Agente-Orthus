@@ -183,3 +183,9 @@ outros integrantes obtenham os mesmos resultados, disponibilizar o catálogo
 e metadados por meio acordado com a equipe, após revisão de licença e
 qualidade, ou reproduzir o processamento. A branch #8 depende da branch
 #6 até sua integração à main; manter a ordem de revisão dos Pull Requests.
+
+
+## Documentacao consolidada
+
+- [Guia completo do Agente de Locais Seguros](AGENTE_LOCAIS_SEGUROS_CONSOLIDADO.md)
+- [Especificacao OpenAPI 0.3.0](safe_places_openapi_0_3_0.json)
