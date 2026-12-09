@@ -3,7 +3,7 @@
 Projeto Xô El Niño | Equipe Orthos | Residência em IA | Issue #8
 Data de referência: 07/12/2026. Implementação de referência: `3ce266f` na branch `feature/issue-8-locais-seguros-v1`. API 0.3.0.
 
-**Protótipo acadêmico, exclusivamente em simulação. Não utilizar para decidir uma evacuação real.** Os equipamentos são candidatos geográficos, não abrigos oficiais. O cálculo termina em nós de aproximação; entradas e conectores não foram confirmados. As regras de prioridade não são triagem médica. Não há alerta, reserva de vagas ou despacho de equipes.
+**Protótipo acadêmico, exclusivamente em simulação. Não utilizar para decidir uma evacuação real.** Os locais são candidatos geográficos, não abrigos oficiais. O cálculo termina em nós de aproximação; entradas e conectores não foram confirmados. As regras de prioridade não são triagem médica. Não há alerta, reserva de vagas ou despacho de equipes.
 
 ## 1. Visão geral e arquitetura
 
