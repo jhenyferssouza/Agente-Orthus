@@ -6,7 +6,7 @@ Referência consolidada para os desenvolvedores, frontend, demais agentes e ment
 
 ## 1. Visão geral e arquitetura
 
-O agente #6 contextualiza geograficamente a previsão de nível da água: identifica áreas suscetíveis selecionadas por regras demonstrativas, estima a população potencialmente exposta e relaciona vias, localidades, UTBs, equipamentos de ensino e saúde e indicadores demográficos.
+O agente #6 contextualiza geograficamente a previsão de nível da água: identifica áreas suscetíveis selecionadas por regras demonstrativas, estima a população potencialmente exposta e relaciona vias, localidades, UTBs, locais de ensino e saúde e indicadores demográficos.
 
 Fluxo proposto: Monitoramento → Previsão (#5) → Orquestrador (#10) / Impacto Territorial (#6) → Locais Seguros (#8), Comunicação (#7) e frontend. A homologação local do #6 está concluída; a integração ponta a ponta depende do alinhamento entre os agentes.
 
